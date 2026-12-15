@@ -145,6 +145,6 @@ thumb_demo_cell('empty-topic', '', 'weather', 96, 'empty topic · unknown type')
 			if (match) match.setAttribute('aria-pressed', 'true');
 		})();
 	</script>
-	<script type="text/javascript" src="<?= e($base) ?>assets/brio/brio.js?v=1" defer></script>
+	<script type="text/javascript" src="<?= e($base) ?>assets/brio/brio.js?v=2" defer></script>
 </body>
 </html>

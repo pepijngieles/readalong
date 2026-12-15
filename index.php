@@ -213,7 +213,7 @@ include $partials . '/item-actions-i18n.php';
 			if (shouldReload) location.reload();
 		})();
 	</script>
-	<script type="text/javascript" src="assets/brio/brio.js?v=1" defer></script>
+	<script type="text/javascript" src="assets/brio/brio.js?v=2" defer></script>
 	<script type="text/javascript" src="assets/menu-position.js?v=2" defer></script>
 	<script type="text/javascript" src="assets/item-state.js?v=6" defer></script>
 	<script type="text/javascript" src="assets/item-actions.js?v=10" defer></script>

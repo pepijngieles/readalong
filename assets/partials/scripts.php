@@ -6,7 +6,7 @@
 			document.cookie = 'readalong-' + key + '=' + value + '; path=/; max-age=' + window.COOKIE_MAX_AGE + '; SameSite=Lax';
 		};
 	</script>
-	<script type="text/javascript" src="<?= e($base) ?>assets/brio/brio.js?v=1" defer></script>
+	<script type="text/javascript" src="<?= e($base) ?>assets/brio/brio.js?v=2" defer></script>
 	<script type="text/javascript" src="<?= e($base) ?>assets/menu-position.js?v=2" defer></script>
 	<script type="text/javascript" src="<?= e($base) ?>assets/settings.js?v=9" defer></script>
 	<script type="text/javascript" src="<?= e($base) ?>assets/scripts.js?v=28" defer></script>

@@ -699,7 +699,7 @@ function buildChord(event) {
 
 function checkParameters() {
   const action = new URL(window.location.href).searchParams.get('action');
-  if (action) determineAction(null, null, action);
+  if (action) determineAction(null, null, action, true);
 }
 
 
@@ -707,20 +707,21 @@ function checkParameters() {
 
 const ACTION_REGEX = /^(\w+)(?:\((.+)\))?$/;
 
-function determineAction(targetElement, event, action) {
+// fromUrl: the action comes from ?action=, so anyone can have written it.
+function determineAction(targetElement, event, action, fromUrl = false) {
   action = action.trim();
 
   // Built-in: url redirect — checked before pipe split so URLs containing
   // a pipe character are not incorrectly split into multiple actions.
   if (action.startsWith('url:')) {
-    window.location.href = action.slice(4);
+    goToUrl(action.slice(4), fromUrl);
     return;
   }
 
   // Multiple actions separated by pipe
   if (action.includes('|')) {
     for (const single of action.split('|')) {
-      determineAction(targetElement, event, single.trim());
+      determineAction(targetElement, event, single.trim(), fromUrl);
     }
     return;
   }
@@ -742,6 +743,23 @@ function determineAction(targetElement, event, action) {
   const target     = match[2] ?? null;
 
   initiateAction(targetElement, event, actionName, target);
+}
+
+
+// Never runs javascript: URLs. Links from ?action= have to stay on this site.
+function goToUrl(href, sameOriginOnly = false) {
+  let url;
+  try {
+    url = new URL(href, window.location.href);
+  } catch (e) {
+    console.warn(`[actions] Invalid URL: "${href}"`);
+    return;
+  }
+  if (url.protocol === 'javascript:' || (sameOriginOnly && url.origin !== window.location.origin)) {
+    console.warn(`[actions] Blocked URL: "${href}"`);
+    return;
+  }
+  window.location.href = url.href;
 }
 
 
